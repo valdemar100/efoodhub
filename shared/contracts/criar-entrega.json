@@ -1,0 +1,4 @@
+{
+  "pedidoId": "string (uuid)",
+  "clienteId": "string (uuid, opcional)"
+}

@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de casos de uso do EFOODHUB</title>
+  <desc id="desc">
+    Diagrama revisado com atores Cliente, Atendente, Produtor, Gerente, Entregador
+    e Fonte externa de precos conectados aos principais casos de uso do EFOODHUB.
+  </desc>
+  <defs>
+    <style>
+      .canvas { fill: #f7f5ef; }
+      .boundary { fill: #fffdf8; stroke: #222a2f; stroke-width: 3; }
+      .lane { fill: #eef5f0; stroke: #c1d5ca; stroke-width: 2; }
+      .lane-alt { fill: #edf2fb; stroke: #c4d1e5; stroke-width: 2; }
+      .lane-warm { fill: #fff1df; stroke: #e0c39d; stroke-width: 2; }
+      .case { fill: #ffffff; stroke: #1f2a33; stroke-width: 2.5; }
+      .case-ai { fill: #f6ecff; stroke: #5f3b79; stroke-width: 2.5; }
+      .case-alert { fill: #fff4d8; stroke: #8b6119; stroke-width: 2.5; }
+      .actor-line { fill: none; stroke: #1f2a33; stroke-width: 3; stroke-linecap: round; }
+      .link { fill: none; stroke: #52606b; stroke-width: 2.4; }
+      .include { fill: none; stroke: #52606b; stroke-width: 2.2; stroke-dasharray: 9 7; }
+      .system-title { fill: #172128; font: 700 40px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .lane-title { fill: #4b5963; font: 700 19px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+      .actor-label { fill: #172128; font: 700 24px Arial, Helvetica, sans-serif; text-anchor: middle; letter-spacing: 0; }
+      .case-label { fill: #172128; font: 600 20px Arial, Helvetica, sans-serif; text-anchor: middle; letter-spacing: 0; }
+      .relation-label { fill: #44515a; font: italic 18px Arial, Helvetica, sans-serif; text-anchor: middle; letter-spacing: 0; }
+      .note { fill: #44515a; font: 18px Arial, Helvetica, sans-serif; letter-spacing: 0; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#52606b"/>
+    </marker>
+  </defs>
+
+  <rect class="canvas" width="1600" height="1120"/>
+
+  <rect class="boundary" x="250" y="70" width="1100" height="990" rx="18"/>
+  <text class="system-title" x="800" y="132" text-anchor="middle">EFOODHUB</text>
+
+  <rect class="lane-alt" x="290" y="170" width="300" height="830" rx="16"/>
+  <rect class="lane" x="620" y="170" width="340" height="830" rx="16"/>
+  <rect class="lane-warm" x="990" y="170" width="320" height="830" rx="16"/>
+  <text class="lane-title" x="440" y="205" text-anchor="middle">Pedidos e cliente</text>
+  <text class="lane-title" x="790" y="205" text-anchor="middle">Producao e estoque</text>
+  <text class="lane-title" x="1150" y="205" text-anchor="middle">Gestao, IA e entrega</text>
+
+  <!-- Actors -->
+  <g transform="translate(90 255)">
+    <circle class="actor-line" cx="0" cy="0" r="26"/>
+    <path class="actor-line" d="M 0 26 V 110 M -48 62 H 48 M 0 110 L -42 170 M 0 110 L 42 170"/>
+    <text class="actor-label" x="0" y="218">Cliente</text>
+  </g>
+
+  <g transform="translate(90 570)">
+    <circle class="actor-line" cx="0" cy="0" r="26"/>
+    <path class="actor-line" d="M 0 26 V 110 M -48 62 H 48 M 0 110 L -42 170 M 0 110 L 42 170"/>
+    <text class="actor-label" x="0" y="218">Atendente</text>
+  </g>
+
+  <g transform="translate(90 875)">
+    <circle class="actor-line" cx="0" cy="0" r="26"/>
+    <path class="actor-line" d="M 0 26 V 110 M -48 62 H 48 M 0 110 L -42 170 M 0 110 L 42 170"/>
+    <text class="actor-label" x="0" y="218">Produtor</text>
+  </g>
+
+  <g transform="translate(1510 270)">
+    <circle class="actor-line" cx="0" cy="0" r="26"/>
+    <path class="actor-line" d="M 0 26 V 110 M -48 62 H 48 M 0 110 L -42 170 M 0 110 L 42 170"/>
+    <text class="actor-label" x="0" y="218">Gerente</text>
+  </g>
+
+  <g transform="translate(1510 715)">
+    <circle class="actor-line" cx="0" cy="0" r="26"/>
+    <path class="actor-line" d="M 0 26 V 110 M -48 62 H 48 M 0 110 L -42 170 M 0 110 L 42 170"/>
+    <text class="actor-label" x="0" y="218">Entregador</text>
+  </g>
+
+  <g transform="translate(1510 980)">
+    <rect x="-77" y="-68" width="154" height="72" rx="10" fill="#ffffff" stroke="#1f2a33" stroke-width="3"/>
+    <path class="actor-line" d="M -58 -43 H 58 M -58 -21 H 58"/>
+    <text class="actor-label" x="0" y="53">
+      <tspan x="0" dy="0">Fonte externa</tspan>
+      <tspan x="0" dy="28">de precos</tspan>
+    </text>
+  </g>
+
+  <!-- Use cases: pedidos e cliente -->
+  <ellipse class="case" cx="440" cy="285" rx="126" ry="48"/>
+  <text class="case-label" x="440" y="293">Realizar pedido</text>
+
+  <ellipse class="case" cx="440" cy="405" rx="136" ry="52"/>
+  <text class="case-label" x="440" y="399">
+    <tspan x="440" dy="0">Acompanhar</tspan>
+    <tspan x="440" dy="25">pedido</tspan>
+  </text>
+
+  <ellipse class="case-ai" cx="440" cy="535" rx="145" ry="58"/>
+  <text class="case-label" x="440" y="520">
+    <tspan x="440" dy="0">Receber ofertas e</tspan>
+    <tspan x="440" dy="25">recomendacoes</tspan>
+  </text>
+
+  <ellipse class="case" cx="440" cy="675" rx="128" ry="48"/>
+  <text class="case-label" x="440" y="683">Registrar pedido</text>
+
+  <ellipse class="case" cx="440" cy="795" rx="128" ry="48"/>
+  <text class="case-label" x="440" y="803">Consultar pedido</text>
+
+  <ellipse class="case" cx="440" cy="915" rx="132" ry="48"/>
+  <text class="case-label" x="440" y="923">Acompanhar vendas</text>
+
+  <!-- Use cases: producao e estoque -->
+  <ellipse class="case" cx="790" cy="285" rx="152" ry="58"/>
+  <text class="case-label" x="790" y="270">
+    <tspan x="790" dy="0">Consultar pedidos</tspan>
+    <tspan x="790" dy="25">da producao</tspan>
+  </text>
+
+  <ellipse class="case" cx="790" cy="425" rx="158" ry="58"/>
+  <text class="case-label" x="790" y="410">
+    <tspan x="790" dy="0">Atualizar status</tspan>
+    <tspan x="790" dy="25">da producao</tspan>
+  </text>
+
+  <ellipse class="case" cx="790" cy="565" rx="140" ry="50"/>
+  <text class="case-label" x="790" y="573">Finalizar producao</text>
+
+  <ellipse class="case" cx="790" cy="705" rx="160" ry="58"/>
+  <text class="case-label" x="790" y="690">
+    <tspan x="790" dy="0">Registrar entrada</tspan>
+    <tspan x="790" dy="25">no estoque</tspan>
+  </text>
+
+  <ellipse class="case" cx="790" cy="845" rx="130" ry="48"/>
+  <text class="case-label" x="790" y="853">Consultar estoque</text>
+
+  <ellipse class="case" cx="790" cy="950" rx="148" ry="48"/>
+  <text class="case-label" x="790" y="958">Atualizar estoque</text>
+
+  <!-- Use cases: gestao, IA e entrega -->
+  <ellipse class="case" cx="1150" cy="270" rx="148" ry="54"/>
+  <text class="case-label" x="1150" y="255">
+    <tspan x="1150" dy="0">Gerar relatorios</tspan>
+    <tspan x="1150" dy="25">diarios</tspan>
+  </text>
+
+  <ellipse class="case" cx="1150" cy="400" rx="158" ry="58"/>
+  <text class="case-label" x="1150" y="385">
+    <tspan x="1150" dy="0">Visualizar dashboard</tspan>
+    <tspan x="1150" dy="25">e indicadores</tspan>
+  </text>
+
+  <ellipse class="case" cx="1150" cy="530" rx="154" ry="58"/>
+  <text class="case-label" x="1150" y="515">
+    <tspan x="1150" dy="0">Gerenciar precos</tspan>
+    <tspan x="1150" dy="25">e custos</tspan>
+  </text>
+
+  <ellipse class="case-ai" cx="1150" cy="670" rx="164" ry="60"/>
+  <text class="case-label" x="1150" y="643">
+    <tspan x="1150" dy="0">Visualizar previsao</tspan>
+    <tspan x="1150" dy="25">de demanda</tspan>
+  </text>
+
+  <ellipse class="case-alert" cx="1150" cy="805" rx="168" ry="62"/>
+  <text class="case-label" x="1150" y="778">
+    <tspan x="1150" dy="0">Receber alerta de</tspan>
+    <tspan x="1150" dy="25">estoque baixo</tspan>
+  </text>
+
+  <ellipse class="case" cx="1068" cy="940" rx="126" ry="48"/>
+  <text class="case-label" x="1068" y="948">Visualizar entregas</text>
+
+  <ellipse class="case" cx="1242" cy="940" rx="124" ry="48"/>
+  <text class="case-label" x="1242" y="948">Finalizar entrega</text>
+
+  <ellipse class="case-ai" cx="1150" cy="1017" rx="168" ry="56"/>
+  <text class="case-label" x="1150" y="1001">
+    <tspan x="1150" dy="0">Monitorar precos</tspan>
+    <tspan x="1150" dy="25">de mercado</tspan>
+  </text>
+
+  <ellipse class="case-alert" cx="1150" cy="110" rx="190" ry="52"/>
+  <text class="case-label" x="1150" y="95">
+    <tspan x="1150" dy="0">Receber alerta de</tspan>
+    <tspan x="1150" dy="25">variacao de custos</tspan>
+  </text>
+
+  <!-- Actor associations -->
+  <path class="link" d="M 138 330 C 205 330 230 285 314 285"/>
+  <path class="link" d="M 138 355 C 210 360 236 405 304 405"/>
+  <path class="link" d="M 138 380 C 208 402 236 520 295 535"/>
+
+  <path class="link" d="M 138 650 C 212 650 240 675 312 675"/>
+  <path class="link" d="M 138 668 C 214 690 240 795 312 795"/>
+  <path class="link" d="M 138 690 C 214 735 238 915 308 915"/>
+
+  <path class="link" d="M 138 950 C 244 930 520 285 638 285"/>
+  <path class="link" d="M 138 968 C 246 945 520 425 632 425"/>
+  <path class="link" d="M 138 985 C 260 982 530 565 650 565"/>
+  <path class="link" d="M 138 1000 C 285 1005 505 705 630 705"/>
+  <path class="link" d="M 138 1015 C 305 1020 515 845 660 845"/>
+
+  <path class="link" d="M 1462 330 C 1390 310 1335 270 1298 270"/>
+  <path class="link" d="M 1462 350 C 1386 368 1338 400 1308 400"/>
+  <path class="link" d="M 1462 370 C 1385 420 1330 530 1304 530"/>
+  <path class="link" d="M 1462 390 C 1380 450 1330 670 1314 670"/>
+  <path class="link" d="M 1462 410 C 1380 485 1338 805 1318 805"/>
+  <path class="link" d="M 1462 290 C 1395 242 1345 135 1336 110"/>
+
+  <path class="link" d="M 1462 790 C 1370 815 1272 918 1194 940"/>
+  <path class="link" d="M 1462 815 C 1385 846 1365 920 1366 940"/>
+
+  <path class="link" d="M 1433 942 C 1355 955 1320 996 1318 1017"/>
+
+  <!-- Use case relations -->
+  <path class="include" d="M 790 615 C 790 710 790 835 790 902" marker-end="url(#arrow)"/>
+  <text class="relation-label" x="882" y="774">&lt;&lt;include&gt;&gt;</text>
+
+  <path class="include" d="M 936 950 C 1010 938 1036 882 1048 850" marker-end="url(#arrow)"/>
+  <text class="relation-label" x="1010" y="908">&lt;&lt;gera&gt;&gt;</text>
+
+  <path class="include" d="M 1318 1017 C 1340 895 1340 265 1336 110" marker-end="url(#arrow)"/>
+  <text class="relation-label" x="1262" y="198">&lt;&lt;gera&gt;&gt;</text>
+
+  <text class="note" x="290" y="1033">
+    Finalizar producao atualiza o estoque conforme os ingredientes definidos para o produto.
+  </text>
+</svg>

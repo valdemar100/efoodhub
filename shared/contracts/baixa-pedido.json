@@ -1,0 +1,9 @@
+{
+  "pedidoId": "string (uuid)",
+  "itens": [
+    {
+      "produtoId": "string (uuid)",
+      "quantidade": "number (inteiro >= 1)"
+    }
+  ]
+}

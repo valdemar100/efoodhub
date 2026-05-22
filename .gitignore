@@ -1,0 +1,16 @@
+# Java and Maven
+**/target/
+*.class
+
+# JavaScript dependencies if the frontend grows again
+node_modules/
+
+# Local editor and OS state
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+*.log

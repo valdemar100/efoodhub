@@ -1,0 +1,94 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: efoodhub-db
+    environment:
+      POSTGRES_USER: efoodhub
+      POSTGRES_PASSWORD: efoodhub
+      POSTGRES_DB: efoodhub
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U efoodhub -d efoodhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  estoque-service:
+    build: ./services/estoque-service
+    ports:
+      - "127.0.0.1:8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/efoodhub
+      SPRING_DATASOURCE_USERNAME: efoodhub
+      SPRING_DATASOURCE_PASSWORD: efoodhub
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  entregas-service:
+    build: ./services/entregas-service
+    ports:
+      - "127.0.0.1:8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/efoodhub
+      SPRING_DATASOURCE_USERNAME: efoodhub
+      SPRING_DATASOURCE_PASSWORD: efoodhub
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  pedidos-service:
+    build: ./services/pedidos-service
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/efoodhub
+      SPRING_DATASOURCE_USERNAME: efoodhub
+      SPRING_DATASOURCE_PASSWORD: efoodhub
+      ESTOQUE_SERVICE_URL: http://estoque-service:8082
+      ENTREGAS_SERVICE_URL: http://entregas-service:8084
+    depends_on:
+      postgres:
+        condition: service_healthy
+      estoque-service:
+        condition: service_started
+      entregas-service:
+        condition: service_started
+
+  relatorio-service:
+    build: ./services/relatorio-service
+    ports:
+      - "127.0.0.1:8083:8083"
+    environment:
+      PEDIDOS_SERVICE_URL: http://pedidos-service:8081
+      ESTOQUE_SERVICE_URL: http://estoque-service:8082
+      TZ: America/Sao_Paulo
+    depends_on:
+      pedidos-service:
+        condition: service_started
+      estoque-service:
+        condition: service_started
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PEDIDOS_SERVICE_URL: http://pedidos-service:8081
+      ESTOQUE_SERVICE_URL: http://estoque-service:8082
+      RELATORIO_SERVICE_URL: http://relatorio-service:8083
+      ENTREGAS_SERVICE_URL: http://entregas-service:8084
+    depends_on:
+      pedidos-service:
+        condition: service_started
+      relatorio-service:
+        condition: service_started
+      entregas-service:
+        condition: service_started
+
+volumes:
+  postgres_data:

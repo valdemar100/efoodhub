@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EFOODHUB</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>EFOODHUB</h1>
+          <p id="session-label">Acesso operacional</p>
+        </div>
+      </div>
+      <button id="logout-button" class="quiet" type="button" hidden>Sair</button>
+    </header>
+
+    <main>
+      <section id="login-view" class="login-view">
+        <form id="login-form" class="login-panel">
+          <label>
+            Usuario
+            <input id="username" name="usuario" autocomplete="username" placeholder="Usuario" required>
+          </label>
+          <label>
+            Senha
+            <input id="password" name="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+          </label>
+          <button type="submit">Entrar</button>
+          <output id="login-message" class="message error"></output>
+        </form>
+      </section>
+
+      <section id="workspace" hidden>
+        <section id="cliente-panel" class="role-panel">
+          <div class="split">
+            <form class="panel order-form" data-order-form="cliente">
+              <h2>Novo pedido</h2>
+              <div class="field-grid">
+                <label>Nome <input name="nome" required></label>
+                <label>Telefone <input name="telefone"></label>
+                <label class="wide">Endereco <input name="endereco"></label>
+                <label>Produto <select name="produtoId" data-product-select required></select></label>
+                <label>Quantidade <input name="quantidade" type="number" min="1" value="1" required></label>
+                <label class="wide">Observacoes <textarea name="observacoes" rows="2"></textarea></label>
+              </div>
+              <button type="submit">Confirmar pedido</button>
+              <output class="message" data-order-result></output>
+            </form>
+
+            <form id="track-order-form" class="panel">
+              <h2>Acompanhar</h2>
+              <label>ID do pedido <input name="pedidoId" required></label>
+              <button type="submit">Consultar</button>
+              <div id="client-order-detail" class="result"></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="atendente-panel" class="role-panel" hidden>
+          <div class="split">
+            <form class="panel order-form" data-order-form="atendente">
+              <h2>Registrar pedido</h2>
+              <div class="field-grid">
+                <label>Cliente <input name="nome" required></label>
+                <label>Telefone <input name="telefone"></label>
+                <label class="wide">Endereco <input name="endereco"></label>
+                <label>Produto <select name="produtoId" data-product-select required></select></label>
+                <label>Quantidade <input name="quantidade" type="number" min="1" value="1" required></label>
+                <label class="wide">Observacoes <textarea name="observacoes" rows="2"></textarea></label>
+              </div>
+              <button type="submit">Salvar pedido</button>
+              <output class="message" data-order-result></output>
+            </form>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Pedidos recentes</h2>
+                <button id="load-orders-button" class="quiet" type="button">Atualizar</button>
+              </div>
+              <div id="attendant-orders" class="result-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="produtor-panel" class="role-panel" hidden>
+          <div class="split producer-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Fila de producao</h2>
+                <button id="load-pending-button" class="quiet" type="button">Atualizar</button>
+              </div>
+              <div id="pending-orders" class="result-list"></div>
+            </section>
+            <section class="panel stock-panel">
+              <div class="panel-head">
+                <h2>Estoque</h2>
+                <button id="load-stock-button" class="quiet" type="button">Atualizar</button>
+              </div>
+              <div id="stock-list" class="stock-list"></div>
+              <form id="restock-form" class="inline-form">
+                <label>Ingrediente <select name="id" id="ingredient-select" required></select></label>
+                <label>Entrada <input name="quantidade" type="number" min="0.001" step="0.001" required></label>
+                <button type="submit">Repor</button>
+              </form>
+              <form id="new-ingredient-form" class="inline-form new-ingredient">
+                <label>Nome <input name="nome" required></label>
+                <label>Unidade <input name="unidadeMedida" required></label>
+                <label>Quantidade <input name="quantidade" type="number" min="0.001" step="0.001" required></label>
+                <label>Minimo <input name="quantidadeMinima" type="number" min="0" step="0.001" required></label>
+                <button type="submit">Adicionar</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="gerente-panel" class="role-panel" hidden>
+          <section class="panel report-panel">
+            <div class="panel-head report-head">
+              <h2>Relatorio diario</h2>
+              <form id="report-form" class="inline-form">
+                <label>Data <input id="report-date" name="data" type="date" required></label>
+                <button type="submit">Gerar</button>
+              </form>
+            </div>
+            <div id="daily-report" class="report-grid"></div>
+          </section>
+        </section>
+
+        <section id="entregador-panel" class="role-panel" hidden>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Entregas</h2>
+              <button id="load-deliveries-button" class="quiet" type="button">Atualizar</button>
+            </div>
+            <div id="delivery-list" class="result-list deliveries"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="empty-template">
+      <p class="empty">Sem registros para mostrar.</p>
+    </template>
+    <script src="/app.js"></script>
+  </body>
+</html>

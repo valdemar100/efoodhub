@@ -1,0 +1,5 @@
+-- EFOODHUB — schemas por domínio (PostgreSQL)
+CREATE SCHEMA IF NOT EXISTS pedidos;
+CREATE SCHEMA IF NOT EXISTS estoque;
+CREATE SCHEMA IF NOT EXISTS relatorio;
+CREATE SCHEMA IF NOT EXISTS entregas;
